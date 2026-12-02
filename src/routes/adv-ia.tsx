@@ -27,7 +27,7 @@ import { usePageMeta } from "@/lib/page-meta";
 import { buildCheckoutUrl } from "@/lib/checkout-url";
 import CouponCard from "@/components/coupon-card";
 
-const CHECKOUT_URL = "https://pay.kiwify.com.br/sgL2spg?coupon=BLACKDANIU";
+const CHECKOUT_URL = "https://pay.kiwify.com.br/sgL2spg?coupon=NATALDANIU";
 
 // ============ ANIMAÇÕES ============
 const fadeUp = {
