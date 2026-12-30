@@ -1,4 +1,4 @@
-import { Routes, Route, Link, Navigate } from "react-router-dom";
+import { Routes, Route, Link, Navigate, useLocation } from "react-router-dom";
 import { Toaster } from "@/components/ui/sonner";
 import Index from "@/routes/index";
 import AdvIa from "@/routes/adv-ia";
@@ -6,7 +6,12 @@ import AdvIaObg from "@/routes/adv-ia-obg";
 import AdvIaReplay from "@/routes/adv-ia-replay";
 import AdvIaReplay2 from "@/routes/adv-ia-replay2";
 import DesignSystem from "@/routes/design-system";
-import ThankYou from "@/routes/djp0526-obg";
+
+// Desafio encerrado: o antigo obrigado leva à oferta, mantendo UTMs e âncora.
+function ToAdvIa() {
+  const { search, hash } = useLocation();
+  return <Navigate to={{ pathname: "/adv-ia", search, hash }} replace />;
+}
 
 function NotFound() {
   return (
@@ -37,7 +42,7 @@ export default function App() {
         <Route path="/adv-ia-replay" element={<AdvIaReplay />} />
         <Route path="/adv-ia-replay2" element={<AdvIaReplay2 />} />
         <Route path="/design-system" element={<DesignSystem />} />
-        <Route path="/djp0526-obg" element={<ThankYou />} />
+        <Route path="/djp0526-obg" element={<ToAdvIa />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
       <Toaster />
