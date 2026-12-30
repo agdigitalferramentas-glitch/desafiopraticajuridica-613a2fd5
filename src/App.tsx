@@ -7,7 +7,7 @@ import AdvIaReplay from "@/routes/adv-ia-replay";
 import AdvIaReplay2 from "@/routes/adv-ia-replay2";
 import DesignSystem from "@/routes/design-system";
 
-// Desafio encerrado: o antigo obrigado leva à oferta, mantendo UTMs e âncora.
+// A raiz e o obrigado do desafio encerrado levam à oferta, mantendo UTMs e âncora.
 function ToAdvIa() {
   const { search, hash } = useLocation();
   return <Navigate to={{ pathname: "/adv-ia", search, hash }} replace />;
@@ -36,7 +36,7 @@ export default function App() {
   return (
     <>
       <Routes>
-        <Route path="/" element={<Navigate to="/adv-ia-replay" replace />} />
+        <Route path="/" element={<ToAdvIa />} />
         <Route path="/adv-ia" element={<AdvIa />} />
         <Route path="/adv-ia-obg" element={<AdvIaObg />} />
         <Route path="/adv-ia-replay" element={<AdvIaReplay />} />
